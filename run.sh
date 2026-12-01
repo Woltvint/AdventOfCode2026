@@ -1,0 +1,1 @@
+dotnet run tasks/task01.cs
