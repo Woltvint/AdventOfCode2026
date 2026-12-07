@@ -1,6 +1,3 @@
-
-using System.Globalization;
-
 string[] input = File.ReadAllLines("data/04.txt");
 
 Console.WriteLine("===================== Task 01 =====================");
@@ -79,11 +76,11 @@ Console.WriteLine("------------------- part 2 -------------------");
         Console.WriteLine(string.Join("\n", new List<string>() { input.Aggregate((a, b) => a + b) }
         // pro každý řádek
         .Select(a => 
-            Enumerable.Range(1,a.Length)
-            .Where(b =>
-                a.Index()
-                .GroupBy(a => a.Index % b)
-                .All(c => c
+            Enumerable.Range(1,a.Length) // vytvoříme array čísel od 1 do délky vstupu
+            .Where(b => 
+                a.Index() // očíslujeme každý znak ve vstupu
+                .GroupBy(a => a.Index % b) // seskupíme znaky podle % číslem
+                .All(c => c // vrátíme true pokud každá skupinka obsahuje max 1 jedinečný znak
                     .DistinctBy(d => d.Item)
                     .Where(d => d.Item != '?')
                     .Count() <= 1
@@ -91,7 +88,7 @@ Console.WriteLine("------------------- part 2 -------------------");
             )
             .Take(1)
         )
-        .Select(a => string.Join("\n", a))
+        .Select(a => string.Join("\n", a)) // profit
     ));
 
 
